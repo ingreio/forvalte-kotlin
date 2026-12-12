@@ -2,14 +2,17 @@
 
 Kotlin/JVM client for the Forvalte billing API: purchase flow, offline license verification and the API client.
 
-## Install from JitPack
+## Install from GitHub via JitPack
 
 ```kotlin
-repositories { maven("https://jitpack.io") }
+repositories {
+    mavenCentral()
+    maven("https://jitpack.io")
+}
 
 dependencies {
-    implementation("com.github.ingreio:forvalte-kotlin:v0.1.0")
+    implementation("com.github.ingreio:forvalte-kotlin:v1.0.0")
 }
 ```
 
-The Maven Central coordinates for release packaging are `com.ingreio.forvalte:forvalte:0.1.0`.
+Maven Central publication is pending for `com.ingreio.forvalte:forvalte:1.0.0`.
