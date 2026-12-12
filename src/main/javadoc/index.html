@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Forvalte Kotlin SDK | Ingreio</title>
+<h1>Forvalte Kotlin SDK</h1>
+<p>Package <code>io.ingreio.forvalte</code> for JVM 17 or later.</p>
+<h2>ForvalteClient</h2>
+<p>Create one client per customer. In an app, pass a publishable key and the
+signed-in user's token. Keep server keys on the server. Calls block, so run
+them off the main thread. On Android, supply a <code>Transport</code>
+implementation in place of the default JDK HTTP client.</p>
+<h2>PurchaseFlow</h2>
+<p>Pass your <code>PlayStore</code> implementation and a <code>ForvalteClient</code>
+to <code>PurchaseFlow</code>. Call <code>buy(offeringId)</code> to start a
+purchase. For <code>FlowOutcome.Retryable</code>, leave the transaction
+unfinished and call <code>restore()</code> later.</p>
+<h2>LicenseVerifier</h2>
+<p>Call <code>LicenseVerifier.verify(token, expectedApp, keys)</code> with
+the app's public keys. It returns <code>LicenseClaims</code> on success
+and throws <code>LicenseException</code> on verification failure.</p>
+<p><a href="https://github.com/ingreio/forvalte-kotlin">Source and KDoc on GitHub</a></p>
+</html>
