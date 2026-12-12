@@ -48,6 +48,9 @@ class ForvalteClient(
     private val customer = "$base/v1/customers/${escape(customerId)}"
 
     fun offerings(): JsonObject = call("GET", "$base/v1/offerings")
+    /** Records or updates this customer at signup, login, or backfill. Omitted (`null`) fields preserve stored values; `""` clears them. */
+    fun identify(name: String? = null, email: String? = null): JsonObject =
+        call("PUT", customer, buildJsonObject { name?.let { put("name", it) }; email?.let { put("email", it) } })
     override fun entitlement() = Entitlement(call("GET", "$customer/entitlement"))
     fun checkout(offeringId: String, quantity: Int? = null, email: String? = null, provider: String? = null): JsonObject =
         call("POST", "$customer/checkout", buildJsonObject {

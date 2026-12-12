@@ -2,6 +2,7 @@ package io.ingreio.forvalte
 
 import com.sun.net.httpserver.HttpServer
 import java.net.InetSocketAddress
+import kotlinx.serialization.json.jsonPrimitive
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
@@ -23,6 +24,24 @@ class ForvalteClientTest {
         val bare = mutableListOf<Rec>()
         client(HttpReply(200, "{}"), bare, token = null).entitlement()
         assertNull(bare[0].headers["X-Forvalte-User-Token"])
+    }
+
+    @Test fun identifySendsPutAndPreservesOmittedFields() {
+        val rec = mutableListOf<Rec>()
+        val res = client(HttpReply(200, """{"id":"a/b c?d"}"""), rec, id = "a/b c?d").identify()
+        assertEquals("a/b c?d", res["id"]?.jsonPrimitive?.content)
+        assertEquals("PUT", rec[0].method)
+        assertEquals("https://f.test/v1/customers/a%2Fb%20c%3Fd", rec[0].url)
+        assertEquals("Bearer pk_x", rec[0].headers["Authorization"])
+        assertEquals("ut_1", rec[0].headers["X-Forvalte-User-Token"])
+        assertNull(rec[0].headers["Idempotency-Key"])
+        assertEquals("{}", rec[0].body)
+
+        val c = client(HttpReply(200, """{"id":"c1"}"""), rec)
+        c.identify(name = "Ada")
+        c.identify(name = "", email = "")
+        assertEquals("""{"name":"Ada"}""", rec[1].body)
+        assertEquals("""{"name":"","email":""}""", rec[2].body)
     }
 
     @Test fun purchaseContextAndSubmitRoundTrip() {
