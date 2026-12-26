@@ -66,6 +66,12 @@ class ForvalteClientTest {
         c.checkout("team", 2, provider = "paypal")
         assertEquals("""{"offeringId":"team","quantity":2}""", rec[0].body)
         assertEquals("""{"offeringId":"team","quantity":2,"provider":"paypal"}""", rec[1].body)
+        c.checkout("team", 2, provider = "polar")
+        c.checkout("team", 2, provider = "paddle")
+        c.checkout("team", 2, provider = "square")
+        assertEquals("""{"offeringId":"team","quantity":2,"provider":"polar"}""", rec[2].body)
+        assertEquals("""{"offeringId":"team","quantity":2,"provider":"paddle"}""", rec[3].body)
+        assertEquals("""{"offeringId":"team","quantity":2,"provider":"square"}""", rec[4].body)
         assertTrue(rec[0].headers.containsKey("Idempotency-Key"))
     }
 

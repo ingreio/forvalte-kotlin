@@ -10,7 +10,7 @@ repositories {
 }
 
 dependencies {
-    implementation("com.ingreio.forvalte:forvalte:1.1.0")
+    implementation("com.ingreio.forvalte:forvalte:1.2.0")
 }
 ```
 
